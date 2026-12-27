@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Aurum</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../shared/theme.css">
+<link rel="stylesheet" href="hub.css">
+</head>
+<body class="rtl">
+<div id="app">
+  <header class="titlebar">
+    <div class="brand no-drag"><span class="logo" id="logo"></span><b class="gold-text">AURUM</b></div>
+    <button class="btn sm ghost no-drag" id="palette-btn"><span data-i="search"></span><span data-t="palette"></span><span class="kbd">Ctrl K</span></button>
+    <div class="spacer"></div>
+    <button class="btn sm ghost no-drag" id="lang-btn" title="עברית / English"><span data-i="globe"></span><span id="lang-label">EN</span></button>
+  </header>
+
+  <div class="shell">
+    <nav class="side">
+      <button class="nav on" data-go="home"><span data-i="home"></span><span data-t="nav_home"></span></button>
+      <button class="nav" data-go="library"><span data-i="grid"></span><span data-t="nav_library"></span></button>
+      <button class="nav" data-go="shortcuts"><span data-i="keyboard"></span><span data-t="nav_shortcuts"></span></button>
+      <button class="nav" data-go="settings"><span data-i="gear"></span><span data-t="nav_settings"></span></button>
+      <button class="nav" data-go="about"><span data-i="info"></span><span data-t="nav_about"></span></button>
+      <div class="spacer"></div>
+      <div class="side-foot muted" id="version"></div>
+    </nav>
+
+    <main class="main">
+      <!-- HOME -->
+      <section id="sec-home" class="sec on">
+        <div class="hero card">
+          <canvas class="lattice" id="hero-lattice"></canvas>
+          <div class="hero-art"></div>
+          <div class="hero-text">
+            <div class="eyebrow" data-t="hero_eyebrow"></div>
+            <h1 class="gold-text">Aurum</h1>
+            <p data-t="hero_sub"></p>
+            <div class="row" style="margin-top:18px;gap:12px;flex-wrap:wrap">
+              <button class="btn gold" id="hero-region"><span data-i="crop"></span><span data-t="cmd_region"></span><span class="kbd" id="hero-region-key"></span></button>
+              <button class="btn" id="hero-record"><span data-i="record"></span><span data-t="cmd_record"></span><span class="kbd" id="hero-record-key"></span></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="groups"></div>
+
+        <div class="sec-head"><h3 data-t="recent"></h3><button class="btn sm ghost" data-go="library"><span data-t="see_all"></span></button></div>
+        <div id="recent" class="recent"></div>
+      </section>
+
+      <!-- LIBRARY -->
+      <section id="sec-library" class="sec">
+        <div class="lib-bar">
+          <div class="search"><span data-i="search"></span><input type="search" id="lib-q" data-tp="lib_search"></div>
+          <div class="chips" id="lib-chips"></div>
+          <div class="spacer"></div>
+          <button class="btn sm" id="lib-merge" disabled><span data-i="layers"></span><span data-t="lib_merge"></span></button>
+          <button class="btn sm ghost" id="lib-folder"><span data-i="folder"></span><span data-t="folder"></span></button>
+        </div>
+        <div class="tagbar" id="lib-tags"></div>
+        <div id="lib-grid" class="lib-grid"></div>
+        <div id="lib-empty" class="empty hide"><div data-i="camera"></div><p data-t="lib_empty"></p></div>
+      </section>
+
+      <!-- SHORTCUTS -->
+      <section id="sec-shortcuts" class="sec">
+        <div class="sec-head"><h3 data-t="nav_shortcuts"></h3><div class="spacer"></div><button class="btn sm" id="hk-reset"><span data-t="hk_reset"></span></button></div>
+        <p class="muted" data-t="hk_help"></p>
+        <div id="hk-list" class="hk-list"></div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="sec-settings" class="sec">
+        <div id="settings"></div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="sec-about" class="sec">
+        <div class="about card">
+          <canvas class="lattice" id="about-lattice"></canvas>
+          <div class="about-img"></div>
+          <div class="about-text">
+            <h1 class="gold-text">Aurum</h1>
+            <p data-t="about_text"></p>
+            <ul id="about-list"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="palette" class="palette hide">
+    <div class="palette-box card">
+      <input type="text" id="palette-q" data-tp="palette_ph">
+      <div id="palette-list"></div>
+    </div>
+  </div>
+</div>
+<script src="../shared/ui.js"></script>
+<script src="../shared/i18n.js"></script>
+<script src="../shared/lattice.js"></script>
+<script src="hub.js"></script>
+</body>
+</html>

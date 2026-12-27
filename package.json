@@ -1,0 +1,84 @@
+{
+  "name": "aurum-capture",
+  "version": "1.0.1",
+  "description": "Aurum - screen capture and recording studio for Windows",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"tests/*.test.js\"",
+    "vendor": "node scripts/vendor.js",
+    "art": "electron scripts/render-art.js",
+    "mcp": "node mcp/aurum-mcp.cjs",
+    "bundle:mcp": "esbuild mcp/aurum-mcp.cjs --bundle --platform=node --format=cjs --outfile=mcp/dist/aurum-mcp.cjs --log-level=warning",
+    "dist": "node scripts/vendor.js && npm run bundle:mcp && electron-builder --win nsis --publish never"
+  },
+  "author": {
+    "name": "Aurum",
+    "email": "noreply@aurum.app"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.0",
+    "ffmpeg-static": "^5.2.0",
+    "jsqr": "^1.4.0",
+    "koffi": "^2.9.0",
+    "uiohook-napi": "^1.5.4",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/heb": "^1.0.0",
+    "electron": "^44.7.2",
+    "electron-builder": "^26.15.3",
+    "esbuild": "^0.28.2",
+    "tesseract.js": "^7.0.0",
+    "tesseract.js-core": "^7.0.0"
+  },
+  "build": {
+    "appId": "app.aurum.capture",
+    "productName": "Aurum",
+    "npmRebuild": false,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "main/**/*",
+      "features/**/*",
+      "renderer/**/*",
+      "lib/**/*",
+      "mcp/**/*",
+      "skill/**/*",
+      "assets/**/*",
+      "build/icon.png",
+      "!mcp/aurum-mcp.cjs"
+    ],
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/**/*",
+      "node_modules/koffi/**/*",
+      "node_modules/uiohook-napi/**/*",
+      "mcp/dist/**/*",
+      "skill/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Aurum",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "runAfterFinish": true,
+      "artifactName": "Aurum-Setup-${version}.${ext}",
+      "deleteAppDataOnUninstall": false
+    },
+    "copyright": "Aurum"
+  }
+}

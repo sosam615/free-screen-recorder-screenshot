@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Aurum editor</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<link rel="stylesheet" href="editor.css">
+</head>
+<body class="rtl">
+<div id="app">
+  <header class="titlebar">
+    <div class="brand"><span class="gold-text">AURUM</span></div>
+    <div class="row no-drag" id="hist">
+      <button class="btn icon sm ghost" id="undo" data-tt="e_undo"><span data-i="undo"></span></button>
+      <button class="btn icon sm ghost" id="redo" data-tt="e_redo"><span data-i="redo"></span></button>
+    </div>
+    <div class="row no-drag zoomer">
+      <button class="btn icon sm ghost" id="zout"><span data-i="minus"></span></button>
+      <button class="btn sm ghost" id="zfit" style="min-width:64px;justify-content:center">100%</button>
+      <button class="btn icon sm ghost" id="zin"><span data-i="plus"></span></button>
+    </div>
+    <div class="spacer"></div>
+    <div class="row no-drag acts">
+      <button class="btn sm" id="a-pin"><span data-i="pin"></span><span data-t="pin"></span></button>
+      <button class="btn sm" id="a-copy"><span data-i="copy"></span><span data-t="copy"></span></button>
+      <button class="btn sm" id="a-export"><span data-i="download"></span><span data-t="e_export"></span></button>
+      <button class="btn sm gold" id="a-save"><span data-i="save"></span><span data-t="save"></span></button>
+    </div>
+  </header>
+
+  <div class="work">
+    <aside class="tools" id="tools"></aside>
+    <main class="stage" id="stage">
+      <div class="checker"></div>
+      <canvas id="cv"></canvas>
+      <canvas id="ui"></canvas>
+      <div id="edit-host"></div>
+      <div class="statusbar"><span id="st-size"></span><span id="st-pos"></span><span class="spacer"></span><span id="st-hint" class="muted"></span></div>
+    </main>
+    <aside class="side">
+      <div class="tabs" id="tabs">
+        <button class="tab on" data-tab="props"><span data-i="sliders"></span><span data-t="t_props"></span></button>
+        <button class="tab" data-tab="beauty"><span data-i="wand"></span><span data-t="t_beauty"></span></button>
+        <button class="tab" data-tab="smart"><span data-i="ai"></span><span data-t="t_smart"></span></button>
+      </div>
+      <div class="pane on" id="pane-props"></div>
+      <div class="pane" id="pane-beauty"></div>
+      <div class="pane" id="pane-smart"></div>
+    </aside>
+  </div>
+</div>
+<div id="menu" class="menu hide"></div>
+<script src="../shared/ui.js"></script>
+<script src="../shared/i18n.js"></script>
+<script src="../../lib/redact-rules.js"></script>
+<script src="compose.js"></script>
+<script src="editor.js"></script>
+<script src="panels.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Aurum camera</title>
+<style>
+  html,body{margin:0;background:transparent;overflow:hidden;width:100vw;height:100vh}
+  #wrap{position:absolute;inset:6px;border-radius:50%;overflow:hidden;border:3px solid #e8b85a;box-shadow:0 8px 30px rgba(0,0,0,.6),0 0 22px rgba(232,184,90,.35);-webkit-app-region:drag;background:#000}
+  video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+</style></head>
+<body>
+<div id="wrap"><video id="v" autoplay muted playsinline></video></div>
+<script src="../shared/ui.js"></script>
+<script>
+  (async () => {
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 640 }, audio: false });
+      document.getElementById('v').srcObject = s;
+    } catch (e) { document.getElementById('wrap').style.background = '#1c1815'; }
+    let size = Number(new URLSearchParams(location.search).get('size')) || 220;
+    addEventListener('wheel', e => { size = Math.max(120, Math.min(520, size + (e.deltaY < 0 ? 20 : -20))); UI.call('record.camResize', { size }); });
+  })();
+</script>
+</body></html>

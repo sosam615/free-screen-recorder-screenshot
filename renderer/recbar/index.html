@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Aurum recording</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<style>
+  html, body { background: transparent; overflow: hidden; }
+  #bar { position: absolute; inset: 6px; border-radius: 18px; border: 1px solid var(--gold); background: rgba(12, 10, 8, .95); box-shadow: 0 8px 30px rgba(0,0,0,.7), 0 0 24px rgba(232,184,90,.2); display: flex; align-items: center; gap: 6px; padding: 0 10px; direction: ltr; -webkit-app-region: drag; }
+  #bar .btn { -webkit-app-region: no-drag; padding: 7px 9px; border-radius: 11px; }
+  .rec { display: flex; align-items: center; gap: 8px; font: 700 15px var(--font); font-variant-numeric: tabular-nums; color: var(--gold-hi); min-width: 92px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; background: #ff3b30; box-shadow: 0 0 12px #ff3b30; animation: blink 1.1s infinite; }
+  .paused .dot { animation: none; background: #8e8e93; box-shadow: none; }
+  @keyframes blink { 50% { opacity: .25; } }
+  .meter { width: 46px; height: 8px; border-radius: 4px; background: rgba(255,255,255,.1); overflow: hidden; -webkit-app-region: no-drag; }
+  .meter i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #7ddc9a, #e8b85a, #ff6b5a); transition: width .1s; }
+  .sep { width: 1px; height: 26px; background: var(--line2); margin: 0 3px; }
+  .stop { background: linear-gradient(180deg, #ff6b5a, #d63a2b) !important; border-color: #ffb0a6 !important; color: #fff; }
+  .starting { opacity: .6; }
+</style>
+</head>
+<body class="rtl">
+<div id="bar">
+  <div class="rec" id="rec"><span class="dot"></span><span id="time">00:00</span></div>
+  <div class="meter" id="meterbox" title="mic"><i id="meter"></i></div>
+  <div class="sep"></div>
+  <button class="btn sm ghost" id="b-pause" title="Pause (Ctrl+Shift+Space)"></button>
+  <button class="btn sm ghost" id="b-draw" title="Draw (Ctrl+Shift+D)"></button>
+  <button class="btn sm ghost" id="b-laser" title="Laser pointer"></button>
+  <button class="btn sm ghost" id="b-clear" title="Clear drawing"></button>
+  <button class="btn sm ghost" id="b-mic" title="Mute microphone"></button>
+  <button class="btn sm ghost" id="b-cam" title="Camera bubble"></button>
+  <button class="btn sm stop" id="b-stop" title="Stop (Ctrl+Shift+R)"></button>
+</div>
+<script src="../shared/ui.js"></script>
+<script src="recbar.js"></script>
+</body>
+</html>

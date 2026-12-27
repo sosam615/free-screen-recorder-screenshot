@@ -1,0 +1,10 @@
+html, body { background: #000; cursor: crosshair; }
+canvas#c { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+.bar { position: fixed; display: flex; gap: 6px; align-items: center; padding: 6px; border-radius: 14px; background: rgba(14, 12, 9, .94); border: 1px solid var(--gold); box-shadow: 0 0 0 1px rgba(246, 231, 193, .15), 0 10px 40px rgba(0, 0, 0, .7), 0 0 26px rgba(232, 184, 90, .25); backdrop-filter: blur(10px); cursor: default; direction: ltr; }
+.bar .btn { padding: 7px 11px; }
+.bar .sep { width: 1px; align-self: stretch; background: var(--line2); margin: 3px 2px; }
+.bar select { padding: 5px 8px; font-size: 12.5px; }
+.hint { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); padding: 8px 18px; border-radius: 99px; background: rgba(14, 12, 9, .88); border: 1px solid var(--line2); color: var(--gold-hi); font-size: 13px; pointer-events: none; white-space: nowrap; transition: opacity .4s; }
+.swatches { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; padding: 8px 10px; border-radius: 14px; background: rgba(14, 12, 9, .92); border: 1px solid var(--line2); cursor: default; }
+.sw { width: 26px; height: 26px; border-radius: 7px; border: 1px solid rgba(255, 255, 255, .25); cursor: pointer; }
+.sw:hover { outline: 2px solid var(--gold); }

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Aurum video editor</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<link rel="stylesheet" href="videoedit.css">
+</head>
+<body class="rtl">
+<div id="app">
+  <header class="titlebar">
+    <div class="brand"><span class="gold-text">AURUM</span></div>
+    <div id="vtitle" class="muted no-drag" style="direction:ltr"></div>
+    <div class="spacer"></div>
+    <button class="btn sm gold no-drag" id="export-top"><span data-i="download"></span><span data-t="v_export"></span></button>
+  </header>
+  <div class="work">
+    <section class="center">
+      <div class="player" id="player">
+        <div class="vwrap" id="vwrap"><video id="v" preload="auto"></video><div id="crop" class="hide"></div></div>
+        <div id="vhint" class="vhint"></div>
+      </div>
+      <div class="controls">
+        <button class="btn icon sm" id="b-play"></button>
+        <button class="btn icon sm ghost" id="b-back" title="-1s"></button>
+        <button class="btn icon sm ghost" id="b-fwd" title="+1s"></button>
+        <span id="time" class="time">0:00.0 / 0:00.0</span>
+        <div class="spacer"></div>
+        <button class="btn sm ghost" id="b-loop"><span data-i="repeat"></span><span data-t="v_loop"></span></button>
+        <button class="btn icon sm ghost" id="b-vol"></button>
+      </div>
+      <div class="timeline" id="tl">
+        <div class="tl-track" id="track">
+          <div class="tl-zoom" id="tl-zoom"></div>
+          <div class="tl-marks" id="tl-marks"></div>
+          <div class="tl-range" id="tl-range"></div>
+          <div class="tl-h tl-start" id="h-start"></div>
+          <div class="tl-h tl-end" id="h-end"></div>
+          <div class="tl-head" id="head"></div>
+        </div>
+        <div class="tl-legend"><span><i class="lg lg-click"></i><span data-t="v_clicks"></span></span><span><i class="lg lg-zoom"></i><span data-t="v_zoomspan"></span></span><span><i class="lg lg-sub"></i><span data-t="v_subs"></span></span></div>
+      </div>
+    </section>
+    <aside class="side">
+      <div class="tabs" id="tabs">
+        <button class="tab on" data-tab="edit"><span data-i="scissors"></span><span data-t="v_edit"></span></button>
+        <button class="tab" data-tab="zoom"><span data-i="zoom"></span><span data-t="v_zoom"></span></button>
+        <button class="tab" data-tab="subs"><span data-i="subtitle"></span><span data-t="v_subs"></span></button>
+        <button class="tab" data-tab="out"><span data-i="download"></span><span data-t="v_export"></span></button>
+      </div>
+      <div class="pane on" id="pane-edit"></div>
+      <div class="pane" id="pane-zoom"></div>
+      <div class="pane" id="pane-subs"></div>
+      <div class="pane" id="pane-out"></div>
+    </aside>
+  </div>
+</div>
+<script src="../shared/ui.js"></script>
+<script src="../shared/i18n.js"></script>
+<script src="../../lib/autozoom.js"></script>
+<script src="../../lib/srt.js"></script>
+<script src="videoedit.js"></script>
+</body>
+</html>

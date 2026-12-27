@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Aurum pin</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<style>
+  html, body { background: transparent; overflow: hidden; }
+  #pic { position: absolute; inset: 0; background: center / 100% 100% no-repeat; border: 1px solid rgba(232,184,90,.65); box-shadow: inset 0 0 0 1px rgba(0,0,0,.5); -webkit-app-region: drag; cursor: move; }
+  #tools { position: absolute; top: 6px; right: 6px; display: flex; gap: 4px; opacity: 0; transition: opacity .15s; z-index: 3; }
+  body:hover #tools { opacity: 1; }
+  #tools .btn { background: rgba(7,7,10,.86); padding: 4px 7px; -webkit-app-region: no-drag; }
+  #op { width: 70px; -webkit-app-region: no-drag; align-self: center; }
+  #unlock { position: absolute; top: 6px; right: 6px; display: none; z-index: 4; -webkit-app-region: no-drag; }
+  body.through #pic { -webkit-app-region: no-drag; }
+  body.through #tools { display: none; }
+  body.through #unlock { display: block; opacity: 0; }
+  body.through:hover #unlock { opacity: 1; }
+</style>
+</head>
+<body>
+<div id="pic"></div>
+<div id="tools">
+  <input type="range" id="op" min="15" max="100" value="100" title="opacity">
+  <button class="btn" id="through" title="click-through"></button>
+  <button class="btn" id="copy" title="copy"></button>
+  <button class="btn" id="close" title="close"></button>
+</div>
+<button class="btn" id="unlock"></button>
+<script src="../shared/ui.js"></script>
+<script src="pin.js"></script>
+</body>
+</html>
